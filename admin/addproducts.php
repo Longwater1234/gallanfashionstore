@@ -4,6 +4,7 @@ session_start();
 if (!isset($_SESSION['admin'])) {
   echo "<script>alert('Please login first!') </script>";
   echo "<script>open('adminlogin.php', '_self') </script>";
+  exit;
 }
 include('../connections/localhost.php');
 ?>
@@ -108,6 +109,11 @@ include('../connections/localhost.php');
       }
 
 
+      $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+      if (!in_array($ext, array("jpg", "jpeg", "png"), true)) {
+        exit("Invalid file type. Upload failed.");
+      }
+
       $target_dir = "../uploads/";
       $target_file = $target_dir . basename($fileName);
 
@@ -126,7 +132,7 @@ include('../connections/localhost.php');
         // FIRST, remove all special characters and spaces in file name
         $pattern = "/[^ 0-9a-zA-Z_\.]+/";
         $date = date_create("now", new DateTimeZone("Asia/Shanghai"));
-        $newFileName = "PROD_" . date_format($date, "Ymdhisu") . "." . pathinfo($fileName, PATHINFO_EXTENSION);
+        $newFileName = "PROD_" . date_format($date, "Ymdhisu") . "." . $ext;
 
         // THEN, move file to final destination
         move_uploaded_file($fileTemp, "../uploads/$newFileName") or die("Upload failed");
