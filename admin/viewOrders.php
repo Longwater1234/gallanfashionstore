@@ -4,6 +4,7 @@ session_start();
 if ( !isset( $_SESSION[ 'admin' ] ) ) {
 	echo "<script>alert('Please login first!') </script>";
 	echo "<script>open('adminlogin.php', '_self') </script>";
+	exit;
 }
 include( '../connections/localhost.php' );
 ?>
